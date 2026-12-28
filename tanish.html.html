@@ -398,6 +398,55 @@
             color: var(--text-muted);
             font-size: 0.95rem;
         }
+
+        /* Post-submit cinematic demo: keeps the original page intact */
+        .cyber-sim {
+            display: none;
+            margin-top: 30px;
+            padding: 24px;
+            border: 1px solid rgba(0,229,255,.38);
+            border-radius: 16px;
+            background: radial-gradient(circle at 50% 0%, rgba(0,90,130,.22), transparent 55%), #050914;
+            box-shadow: 0 0 35px rgba(0,229,255,.12), inset 0 0 35px rgba(0,229,255,.035);
+            overflow: hidden;
+        }
+        .cyber-sim.active { display:block; animation: simAppear .7s ease both; }
+        @keyframes simAppear { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:none} }
+        .sim-heading { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px; }
+        .sim-heading h3 { color:var(--neon-blue);font-size:1.15rem;letter-spacing:1.5px; }
+        .sim-chip { border:1px solid var(--neon-green);color:var(--neon-green);padding:6px 10px;border-radius:30px;font-size:.68rem;font-weight:800;letter-spacing:1px; }
+        .sim-warning { color:#a9b8d1;font-size:.78rem;line-height:1.5;margin:-5px 0 18px; }
+        .sim-grid { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+        .sim-box { background:rgba(4,10,21,.88);border:1px solid rgba(0,229,255,.18);border-radius:11px;overflow:hidden;min-width:0; }
+        .sim-box-title { display:flex;justify-content:space-between;gap:8px;padding:11px 13px;border-bottom:1px solid rgba(0,229,255,.15);font-size:.72rem;font-weight:800;letter-spacing:.8px;color:#d8f8ff; }
+        .sim-box-title small { color:var(--neon-green);font-size:.62rem; }
+        .sim-terminal { height:210px;overflow:hidden;padding:12px;font: .72rem/1.65 Consolas,monospace;color:#82f5a8;background:#02060c; }
+        .sim-line { white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+        .sim-line .cyan { color:var(--neon-blue); }
+        .sim-line .purple { color:#bca5ff; }
+        .sim-line .yellow { color:#ffd479; }
+        .sim-code { height:210px;overflow:hidden;padding:12px;background:#050a14;color:#b9d2e5;font: .69rem/1.65 Consolas,monospace;white-space:pre; }
+        .sim-code .kw { color:#c6a4ff; }.sim-code .type { color:#64e5ff; }.sim-code .str { color:#9cf5b2; }.sim-code .comment { color:#71899f; }
+        .sim-meters { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0; }
+        .sim-meter { background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);padding:11px;border-radius:8px; }
+        .sim-meter span { display:block;color:var(--text-muted);font-size:.62rem;text-transform:uppercase;letter-spacing:.8px; }
+        .sim-meter strong { display:block;color:var(--neon-blue);font-size:1.05rem;margin-top:5px;font-variant-numeric:tabular-nums; }
+        .sim-progress { height:9px;background:#172338;border-radius:20px;overflow:hidden;margin:10px 0 5px; }
+        .sim-progress-fill { height:100%;width:0;background:linear-gradient(90deg,#00aeca,var(--neon-blue),var(--neon-green));box-shadow:0 0 14px var(--neon-blue);transition:width .12s linear; }
+        .sim-progress-label { display:flex;justify-content:space-between;color:var(--text-muted);font-size:.7rem; }
+        .sim-result { display:none;text-align:center;margin-top:22px;padding:25px 16px;border:1px solid var(--neon-green);border-radius:12px;background:linear-gradient(135deg,rgba(57,255,20,.09),rgba(0,229,255,.06)); }
+        .sim-result.show { display:block;animation:simReveal 1s ease both; }
+        @keyframes simReveal { from {opacity:0;transform:translateY(18px) scale(.97);filter:blur(5px)} to {opacity:1;transform:none;filter:blur(0)} }
+        .sim-result h2 { color:var(--neon-green);font-size:clamp(1.5rem,4vw,2.5rem);text-shadow:0 0 18px rgba(57,255,20,.65);margin-bottom:9px; }
+        .sim-credentials { display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:18px auto 0;text-align:left; }
+        .sim-credential { background:rgba(0,0,0,.3);border:1px solid rgba(0,229,255,.28);padding:13px;border-radius:8px;overflow-wrap:anywhere; }
+        .sim-credential label { display:block;color:var(--neon-blue);font-size:.65rem;letter-spacing:1px;margin-bottom:7px; }
+        .sim-credential strong { color:#fff;font: .9rem Consolas,monospace; }
+        .sim-result-note { color:var(--text-muted);font-size:.75rem;margin-top:14px;line-height:1.5; }
+        .sim-again { margin-top:17px;padding:10px 17px;border-radius:7px;border:1px solid var(--neon-blue);background:transparent;color:#fff;cursor:pointer; }
+        .sim-again:hover { background:rgba(0,229,255,.12); }
+        @media(max-width:700px) { .sim-grid { grid-template-columns:1fr; }.sim-credentials {grid-template-columns:1fr}.sim-meters {grid-template-columns:1fr 1fr} }
+
     </style>
 </head>
 <body>
@@ -542,6 +591,64 @@
                     <div class="success-status-node" id="successNode">
                         You will get a reply within 48 hours. Thank you!
                     </div>
+                    <div class="cyber-sim" id="cyberSim" aria-live="polite">
+                        <div class="sim-heading">
+                            <h3><i class="fas fa-terminal"></i> TANISH CYBER HACKING SERVER</h3>
+                            <span class="sim-chip">ROOT.Kaali linux</span>
+                        </div>
+                        <p class="sim-warning">Warning using this password cracker the user can be punished by death as per India act.</p>
+                        <div class="sim-progress-label"><span id="simPhase">Initializing simulation environment</span><b id="simTime">20s</b></div>
+                        <div class="sim-progress"><div class="sim-progress-fill" id="simProgress"></div></div>
+                        <div class="sim-meters">
+                            <div class="sim-meter"><span>Elapsed time</span><strong id="simElapsed">00:00</strong></div>
+                            <div class="sim-meter"><span>Demo operations</span><strong id="simOps">0000</strong></div>
+                            <div class="sim-meter"><span>Sequence status</span><strong id="simState">READY</strong></div>
+                        </div>
+                        <div class="sim-grid">
+                            <div class="sim-box">
+                                <div class="sim-box-title"><span><i class="fas fa-bolt"></i> BRUTE-FORCE ATTACK</span><small>User request</small></div>
+                                <div class="sim-terminal" id="simTerminal"></div>
+                            </div>
+                            <div class="sim-box">
+                                <div class="sim-box-title"><span><i class="fas fa-code"></i> C++ CODE ANALYSIS</span><small>DISPLAY ONLY</small></div>
+                                <div class="sim-code" id="simCode"><span class="comment">// Tanish Cyber Hub</span>
+<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;vector&gt;</span>
+
+<span class="kw">namespace</span> <span class="type">CyberDemo</span> {
+  <span class="kw">struct</span> <span class="type">Telemetry</span> {
+    <span class="type">int</span> events = 0;
+    <span class="type">float</span> progress = 0.0f;
+  };
+
+  <span class="type">void</span> render(const Telemetry&amp; t) {
+    <span class="comment">// UI simulation only</span>
+    std::cout &lt;&lt; <span class="str">"HACKING "</span>
+              &lt;&lt; t.progress
+              &lt;&lt; <span class="str">"% complete"</span>;
+  }
+}
+<span class="comment">// No network or credential code.</span></div>
+                            </div>
+                        </div>
+                        <div class="sim-result" id="simResult">
+                            <h2><i class="fas fa-check-circle"></i> YOUR PASSWORD IS FOUND</h2>
+                            <p>TANISH HACKING COMPLETE · FINAL OUTPUT</p>
+                            <div class="sim-credentials">
+                                <div class="sim-credential"><label> USERNAME</label><strong id="simUsername"></strong></div>
+                                <div class="sim-credential"><label>PASSWORD</label><strong id="simPassword"></strong></div>
+                            </div>
+                           
+
+<div style="background-color: #fff3cd; color: #856404; border: 1px solid #ffcc00; border-left: 5px solid #ff0000; padding: 15px; border-radius: 8px; font-family: Arial, sans-serif; font-size: 15px; font-weight: 600;">
+    ⚠️ WARNING: In India, unauthorized hacking and cybercrimes are punishable under the IT Act, 2000, with penalties of up to 3 years of imprisonment, a fine of up to ₹5 lakh, or both, depending on the severity of the offence.
+</div>
+
+
+                            <button type="button" class="sim-again" id="simAgain">RUN SIMULATION AGAIN</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -564,39 +671,138 @@
         const recoveryEngineForm = document.getElementById('recoveryEngineForm');
         const successNode = document.getElementById('successNode');
 
-        // Banner Interaction
+        const cyberSim = document.getElementById('cyberSim');
+        const simProgress = document.getElementById('simProgress');
+        const simTerminal = document.getElementById('simTerminal');
+        const simResult = document.getElementById('simResult');
+        const simAgain = document.getElementById('simAgain');
+        let simTimer = null;
+        let simLogTimer = null;
+        let simStarted = 0;
+        let simEventCount = 0;
+
         banner.addEventListener('click', () => {
             recoveryZone.classList.add('active');
-            window.scrollTo({
-                top: recoveryZone.offsetTop - 80,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: recoveryZone.offsetTop - 80, behavior: 'smooth' });
         });
 
-        // App Selection Engine Matrix
         appButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Clear state
                 appButtons.forEach(b => b.classList.remove('selected'));
                 successNode.style.display = 'none';
-                
-                // Active configuration
+                stopSim();
+                cyberSim.classList.remove('active');
+                simResult.classList.remove('show');
                 btn.classList.add('selected');
                 const appName = btn.getAttribute('data-app');
                 selectedAppTarget.innerText = appName;
-                
                 formWrapper.classList.add('active');
                 formWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             });
         });
 
-        // Pipeline Transmission Handler
+        const demoLines = [
+            ['[BOOT]', 'Loading isolated visual simulation environment...', 'cyan'],
+            ['[AUTH]', 'Generating fictional credential-pattern samples...', 'purple'],
+            ['[BRUTE]', 'Displaying mock candidate sequence 0001...', 'yellow'],
+            ['[HASH]', 'Rendering placeholder hash-analysis telemetry...', 'cyan'],
+            ['[C++ ]', 'Refreshing illustrative C++ code workspace...', 'purple'],
+            ['[TRACE]', 'Animating simulated node activity...', 'cyan'],
+            ['[GUARD]', 'External connections remain disabled.', 'yellow'],
+            ['[ENGINE]', 'Updating local animation frame buffers...', 'cyan'],
+            ['[CHECK]', 'Validating fictional demo response...', 'purple'],
+            ['[SAFE]', 'No real credentials or accounts are being tested.', 'yellow'],
+            ['[MATRIX]', 'Rendering synthetic pattern visualization...', 'cyan'],
+            ['[FINAL]', 'Preparing demo completion sequence...', 'purple']
+        ];
+
+        function randomText(chars, length) {
+            let value = '';
+            for (let i = 0; i < length; i++) value += chars[Math.floor(Math.random() * chars.length)];
+            return value;
+        }
+
+        function stopSim() {
+            if (simTimer) clearInterval(simTimer);
+            if (simLogTimer) clearInterval(simLogTimer);
+            simTimer = null;
+            simLogTimer = null;
+        }
+
+        function appendSimLine(tag, message, colorClass) {
+            const line = document.createElement('div');
+            line.className = 'sim-line';
+            const tagSpan = document.createElement('span');
+            tagSpan.className = colorClass || 'cyan';
+            tagSpan.textContent = tag + ' ';
+            line.appendChild(tagSpan);
+            line.appendChild(document.createTextNode(message));
+            simTerminal.appendChild(line);
+            while (simTerminal.children.length > 9) simTerminal.removeChild(simTerminal.firstChild);
+            simTerminal.scrollTop = simTerminal.scrollHeight;
+        }
+
+        function finishSim() {
+            stopSim();
+            document.getElementById('simTime').textContent = '0s';
+            document.getElementById('simElapsed').textContent = '00:20';
+            document.getElementById('simState').textContent = 'COMPLETE';
+            document.getElementById('simPhase').textContent = 'Demo sequence completed';
+            simProgress.style.width = '100%';
+            appendSimLine('[DONE]', 'Fictional demo result generated.', 'purple');
+            document.getElementById('simUsername').textContent =
+                'Tanish_' + randomText('ABCDEFGHJKLMNPQRSTUVWXYZ0123456789', 6);
+            document.getElementById('simPassword').textContent =
+                'DEMO-' + randomText('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 4) +
+                '-' + randomText('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 5);
+            simResult.classList.add('show');
+            simResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function startSim() {
+            stopSim();
+            simEventCount = 0;
+            simTerminal.innerHTML = '';
+            simResult.classList.remove('show');
+            simProgress.style.width = '0%';
+            document.getElementById('simTime').textContent = '20s';
+            document.getElementById('simElapsed').textContent = '00:00';
+            document.getElementById('simOps').textContent = '0000';
+            document.getElementById('simState').textContent = 'RUNNING';
+            document.getElementById('simPhase').textContent = 'Initializing visual response sequence';
+            cyberSim.classList.add('active');
+            appendSimLine('[SYSTEM]', 'Local visual demo initialized.', 'cyan');
+            appendSimLine('[SAFE]', 'No external account or service is contacted.', 'yellow');
+            simStarted = Date.now();
+
+            simLogTimer = setInterval(() => {
+                const item = demoLines[simEventCount % demoLines.length];
+                appendSimLine(item[0], item[1], item[2]);
+                simEventCount++;
+                document.getElementById('simOps').textContent = String(simEventCount * 137 + 42).padStart(4, '0');
+            }, 820);
+
+            simTimer = setInterval(() => {
+                const elapsed = Math.min(20, (Date.now() - simStarted) / 1000);
+                const percent = Math.min(100, elapsed / 20 * 100);
+                simProgress.style.width = percent + '%';
+                document.getElementById('simTime').textContent = Math.ceil(20 - elapsed) + 's';
+                document.getElementById('simElapsed').textContent =
+                    '00:' + String(Math.floor(elapsed)).padStart(2, '0');
+                document.getElementById('simPhase').textContent =
+                    elapsed < 6 ? 'Analyzing simulated patterns' :
+                    elapsed < 13 ? 'Rendering terminal and code activity' :
+                    elapsed < 19 ? 'Compiling fictional demo result' : 'Finalizing sequence';
+                if (elapsed >= 20) finishSim();
+            }, 80);
+        }
+
         recoveryEngineForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            successNode.style.display = 'block';
-            successNode.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            recoveryEngineForm.reset();
+            startSim();
         });
+
+        simAgain.addEventListener('click', startSim);
     </script>
 </body>
 </html>
